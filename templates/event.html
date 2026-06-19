@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub Admin</title>
+  <link rel="stylesheet" href="../static/css/event.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">●</span>
+        <span class="brand-name">EventHub</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+        <a href="#" class="nav-link" data-page="events">Events</a>
+        <a href="#" class="nav-link" data-page="categories">Categories</a>
+        <a href="#" class="nav-link" data-page="venues">Venues</a>
+        <a href="#" class="nav-link" data-page="tickets">Tickets</a>
+        <a href="#" class="nav-link" data-page="payments">Payments</a>
+        <a href="#" class="nav-link" data-page="notifications">Notifications</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-card">
+          <div class="avatar">A</div>
+          <div>
+            <div class="admin-name">Admin User</div>
+            <div class="admin-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section id="dashboard" class="page active">
+        <header class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="subtitle">Overview of your events platform</p>
+          </div>
+        </header>
+
+        <!-- Stat cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Events</div>
+            <div class="stat-value" id="statEvents">12</div>
+            <div class="stat-meta">3 upcoming</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Registered Users</div>
+            <div class="stat-value" id="statUsers">1,248</div>
+            <div class="stat-meta">+34 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Bookings / Tickets Sold</div>
+            <div class="stat-value" id="statTickets">3,521</div>
+            <div class="stat-meta">486 bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="statRevenue">$58,430</div>
+            <div class="stat-meta">All-time earnings</div>
+          </div>
+        </div>
+
+        <!-- Upcoming events + recent activity -->
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Upcoming Events</h2>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Date</th>
+                  <th>Venue</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="upcomingEventsTable">
+                <tr>
+                  <td>Tech Innovators Summit</td>
+                  <td>Jun 22, 2026</td>
+                  <td>Grand Convention Hall</td>
+                  <td><span class="badge badge-green">Published</span></td>
+                </tr>
+                <tr>
+                  <td>Live Music Night</td>
+                  <td>Jul 02, 2026</td>
+                  <td>City Amphitheatre</td>
+                  <td><span class="badge badge-green">Published</span></td>
+                </tr>
+                <tr>
+                  <td>Startup Pitch Fest</td>
+                  <td>Jul 10, 2026</td>
+                  <td>Innovation Hub</td>
+                  <td><span class="badge badge-yellow">Draft</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Activity</h2>
+            </div>
+            <ul class="activity-list" id="recentActivity">
+              <li>
+                <span class="activity-icon icon-user">U</span>
+                <div>
+                  <div class="activity-title">New registration — Sarah Lopez</div>
+                  <div class="activity-time">2 minutes ago</div>
+                </div>
+              </li>
+              <li>
+                <span class="activity-icon icon-pay">$</span>
+                <div>
+                  <div class="activity-title">Payment received — $120 (Tech Innovators Summit)</div>
+                  <div class="activity-time">18 minutes ago</div>
+                </div>
+              </li>
+              <li>
+                <span class="activity-icon icon-user">U</span>
+                <div>
+                  <div class="activity-title">New registration — David Kim</div>
+                  <div class="activity-time">42 minutes ago</div>
+                </div>
+              </li>
+              <li>
+                <span class="activity-icon icon-pay">$</span>
+                <div>
+                  <div class="activity-title">Payment received — $75 (Live Music Night)</div>
+                  <div class="activity-time">1 hour ago</div>
+                </div>
+              </li>
+              <li>
+                <span class="activity-icon icon-user">U</span>
+                <div>
+                  <div class="activity-title">New registration — Priya Sharma</div>
+                  <div class="activity-time">3 hours ago</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EVENTS ================= -->
+      <section id="events" class="page">
+        <header class="page-header">
+          <div>
+            <h1>Event Management</h1>
+            <p class="subtitle">Create and manage your events</p>
+          </div>
+          <button class="btn btn-primary" id="openEventForm">+ New Event</button>
+        </header>
+
+        <!-- Event form -->
+        <div class="card form-card hidden" id="eventForm">
+          <div class="card-header">
+            <h2>Create / Edit Event</h2>
+          </div>
+          <form id="eventFormEl">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Event Title</label>
+                <input type="text" placeholder="e.g. Tech Innovators Summit" required />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select>
+                  <option>Conference</option>
+                  <option>Concert</option>
+                  <option>Workshop</option>
+                  <option>Sports</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Venue</label>
+                <select>
+                  <option>Grand Convention Hall</option>
+                  <option>City Amphitheatre</option>
+                  <option>Innovation Hub</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Event Date &amp; Time</label>
+                <input type="datetime-local" />
+              </div>
+              <div class="form-group">
+                <label>Registration Deadline</label>
+                <input type="datetime-local" />
+              </div>
+              <div class="form-group">
+                <label>Capacity</label>
+                <input type="number" placeholder="e.g. 500" />
+              </div>
+              <div class="form-group form-group-full">
+                <label>Description</label>
+                <textarea rows="3" placeholder="Short description of the event"></textarea>
+              </div>
+              <div class="form-group form-group-full">
+                <label>Banner Image</label>
+                <input type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelEventForm">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Event</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-bar">
+          <label for="categoryFilter">Filter by category:</label>
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="conference">Conference</option>
+            <option value="concert">Concert</option>
+            <option value="workshop">Workshop</option>
+            <option value="sports">Sports</option>
+          </select>
+        </div>
+
+        <!-- Events table -->
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="conference">
+                <td>Tech Innovators Summit</td>
+                <td>Conference</td>
+                <td>Jun 22, 2026</td>
+                <td>Grand Convention Hall</td>
+                <td>500</td>
+                <td><span class="badge badge-green">Published</span></td>
+                <td class="actions">
+                  <button class="icon-btn" title="Edit">Edit</button>
+                  <button class="icon-btn" title="Unpublish">Unpublish</button>
+                  <button class="icon-btn danger" title="Delete">Delete</button>
+                </td>
+              </tr>
+              <tr data-category="concert">
+                <td>Live Music Night</td>
+                <td>Concert</td>
+                <td>Jul 02, 2026</td>
+                <td>City Amphitheatre</td>
+                <td>1000</td>
+                <td><span class="badge badge-green">Published</span></td>
+                <td class="actions">
+                  <button class="icon-btn" title="Edit">Edit</button>
+                  <button class="icon-btn" title="Unpublish">Unpublish</button>
+                  <button class="icon-btn danger" title="Delete">Delete</button>
+                </td>
+              </tr>
+              <tr data-category="conference">
+                <td>Startup Pitch Fest</td>
+                <td>Conference</td>
+                <td>Jul 10, 2026</td>
+                <td>Innovation Hub</td>
+                <td>300</td>
+                <td><span class="badge badge-yellow">Draft</span></td>
+                <td class="actions">
+                  <button class="icon-btn" title="Edit">Edit</button>
+                  <button class="icon-btn" title="Publish">Publish</button>
+                  <button class="icon-btn danger" title="Delete">Delete</button>
+                </td>
+              </tr>
+              <tr data-category="workshop">
+                <td>UX Design Workshop</td>
+                <td>Workshop</td>
+                <td>May 14, 2026</td>
+                <td>Innovation Hub</td>
+                <td>80</td>
+                <td><span class="badge badge-red">Postponed</span></td>
+                <td class="actions">
+                  <button class="icon-btn" title="Edit">Edit</button>
+                  <button class="icon-btn" title="Cancel">Cancel</button>
+                  <button class="icon-btn danger" title="Delete">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= CATEGORIES ================= -->
+      <section id="categories" class="page">
+        <header class="page-header">
+          <div>
+            <h1>Event Categories</h1>
+            <p class="subtitle">Organize events into categories</p>
+          </div>
+          <button class="btn btn-primary" id="openCategoryForm">+ New Category</button>
+        </header>
+
+        <div class="card form-card hidden" id="categoryForm">
+          <div class="card-header">
+            <h2>Add Category</h2>
+          </div>
+          <form>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Category Name</label>
+                <input type="text" placeholder="e.g. Conference" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelCategoryForm">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Category</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Category Name</th>
+                <th>Events Assigned</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conference</td>
+                <td>2</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Concert</td>
+                <td>1</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Workshop</td>
+                <td>1</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Sports</td>
+                <td>0</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= VENUES ================= -->
+      <section id="venues" class="page">
+        <header class="page-header">
+          <div>
+            <h1>Venue Management</h1>
+            <p class="subtitle">Manage venues and check availability</p>
+          </div>
+          <button class="btn btn-primary" id="openVenueForm">+ New Venue</button>
+        </header>
+
+        <div class="card form-card hidden" id="venueForm">
+          <div class="card-header">
+            <h2>Add Venue</h2>
+          </div>
+          <form>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Venue Name</label>
+                <input type="text" placeholder="e.g. Grand Convention Hall" required />
+              </div>
+              <div class="form-group">
+                <label>Location / Address</label>
+                <input type="text" placeholder="e.g. 123 Main St" />
+              </div>
+              <div class="form-group">
+                <label>Capacity</label>
+                <input type="number" placeholder="e.g. 1000" />
+              </div>
+              <div class="form-group">
+                <label>Availability</label>
+                <select>
+                  <option>Available</option>
+                  <option>Booked</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelVenueForm">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Venue</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Venue Name</th>
+                <th>Location</th>
+                <th>Capacity</th>
+                <th>Availability</th>
+                <th>Assigned Event</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Grand Convention Hall</td>
+                <td>123 Main St</td>
+                <td>1500</td>
+                <td><span class="badge badge-green">Available</span></td>
+                <td>Tech Innovators Summit</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>City Amphitheatre</td>
+                <td>45 Park Ave</td>
+                <td>1000</td>
+                <td><span class="badge badge-red">Booked</span></td>
+                <td>Live Music Night</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Innovation Hub</td>
+                <td>9 Tech Blvd</td>
+                <td>400</td>
+                <td><span class="badge badge-green">Available</span></td>
+                <td>Startup Pitch Fest</td>
+                <td class="actions">
+                  <button class="icon-btn">Edit</button>
+                  <button class="icon-btn danger">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= TICKETS ================= -->
+      <section id="tickets" class="page">
+        <header class="page-header">
+          <div>
+            <h1>Ticket Management</h1>
+            <p class="subtitle">Create ticket types and track sales</p>
+          </div>
+          <button class="btn btn-primary" id="openTicketForm">+ New Ticket Type</button>
+        </header>
+
+        <div class="card form-card hidden" id="ticketForm">
+          <div class="card-header">
+            <h2>Add Ticket Type</h2>
+          </div>
+          <form>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Event</label>
+                <select>
+                  <option>Tech Innovators Summit</option>
+                  <option>Live Music Night</option>
+                  <option>Startup Pitch Fest</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Ticket Type Name</label>
+                <input type="text" placeholder="e.g. VIP, General, Early Bird" />
+              </div>
+              <div class="form-group">
+                <label>Price ($)</label>
+                <input type="number" placeholder="e.g. 50" />
+              </div>
+              <div class="form-group">
+                <label>Quantity Available</label>
+                <input type="number" placeholder="e.g. 200" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelTicketForm">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Ticket Type</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Ticket Number</th>
+                <th>Event</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Sold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TKT-1001</td>
+                <td>Tech Innovators Summit</td>
+                <td>VIP</td>
+                <td>$120</td>
+                <td>100</td>
+                <td>78</td>
+              </tr>
+              <tr>
+                <td>TKT-1002</td>
+                <td>Tech Innovators Summit</td>
+                <td>General</td>
+                <td>$60</td>
+                <td>400</td>
+                <td>312</td>
+              </tr>
+              <tr>
+                <td>TKT-1003</td>
+                <td>Live Music Night</td>
+                <td>Standard</td>
+                <td>$75</td>
+                <td>1000</td>
+                <td>640</td>
+              </tr>
+              <tr>
+                <td>TKT-1004</td>
+                <td>Startup Pitch Fest</td>
+                <td>Early Bird</td>
+                <td>$30</td>
+                <td>150</td>
+                <td>92</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= PAYMENTS ================= -->
+      <section id="payments" class="page">
+        <header class="page-header">
+          <div>
+            <h1>Payment Management</h1>
+            <p class="subtitle">Track transactions and process refunds</p>
+          </div>
+          <button class="btn btn-primary" id="downloadReport">Generate Report</button>
+        </header>
+
+        <div class="stats-grid stats-grid-small">
+          <div class="stat-card">
+            <div class="stat-label">Total Transactions</div>
+            <div class="stat-value">486</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Successful</div>
+            <div class="stat-value">462</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Refunded</div>
+            <div class="stat-value">14</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value">10</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>User</th>
+                <th>Event</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>TXN-7841</td>
+                <td>Sarah Lopez</td>
+                <td>Tech Innovators Summit</td>
+                <td>$120</td>
+                <td><span class="badge badge-green">Paid</span></td>
+                <td class="actions">
+                  <button class="icon-btn danger">Refund</button>
+                </td>
+              </tr>
+              <tr>
+                <td>TXN-7842</td>
+                <td>David Kim</td>
+                <td>Live Music Night</td>
+                <td>$75</td>
+                <td><span class="badge badge-green">Paid</span></td>
+                <td class="actions">
+                  <button class="icon-btn danger">Refund</button>
+                </td>
+              </tr>
+              <tr>
+                <td>TXN-7843</td>
+                <td>Priya Sharma</td>
+                <td>Startup Pitch Fest</td>
+                <td>$30</td>
+                <td><span class="badge badge-yellow">Pending</span></td>
+                <td class="actions">
+                  <button class="icon-btn" disabled>Refund</button>
+                </td>
+              </tr>
+              <tr>
+                <td>TXN-7844</td>
+                <td>Michael Chen</td>
+                <td>Tech Innovators Summit</td>
+                <td>$60</td>
+                <td><span class="badge badge-red">Refunded</span></td>
+                <td class="actions">
+                  <button class="icon-btn" disabled>Refunded</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= NOTIFICATIONS ================= -->
+      <section id="notifications" class="page">
+        <header class="page-header">
+          <div>
+            <h1>Notification Management</h1>
+            <p class="subtitle">Send updates and alerts to users</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Send Notification</h2>
+          </div>
+          <form id="notificationForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Notification Type</label>
+                <select>
+                  <option>Registration Confirmation</option>
+                  <option>Payment Confirmation</option>
+                  <option>Event Reminder</option>
+                  <option>Schedule Change</option>
+                  <option>Cancellation Notice</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Event</label>
+                <select>
+                  <option>Tech Innovators Summit</option>
+                  <option>Live Music Night</option>
+                  <option>Startup Pitch Fest</option>
+                </select>
+              </div>
+              <div class="form-group form-group-full">
+                <label>Message</label>
+                <textarea rows="3" placeholder="Write your notification message..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send Notification</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Notification Log</h2>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Event</th>
+                <th>Recipients</th>
+                <th>Sent At</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="notificationLog">
+              <tr>
+                <td>Registration Confirmation</td>
+                <td>Tech Innovators Summit</td>
+                <td>1</td>
+                <td>Jun 14, 2026 09:32</td>
+                <td><span class="badge badge-green">Sent</span></td>
+              </tr>
+              <tr>
+                <td>Event Reminder</td>
+                <td>Live Music Night</td>
+                <td>640</td>
+                <td>Jun 13, 2026 18:00</td>
+                <td><span class="badge badge-green">Sent</span></td>
+              </tr>
+              <tr>
+                <td>Payment Confirmation</td>
+                <td>Startup Pitch Fest</td>
+                <td>1</td>
+                <td>Jun 12, 2026 14:10</td>
+                <td><span class="badge badge-green">Sent</span></td>
+              </tr>
+              <tr>
+                <td>Schedule Change</td>
+                <td>UX Design Workshop</td>
+                <td>80</td>
+                <td>Jun 11, 2026 10:05</td>
+                <td><span class="badge badge-green">Sent</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

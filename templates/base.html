@@ -1,0 +1,39 @@
+{% load static %}
+
+<html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>MAISON — Sign In</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+      <link rel="stylesheet" href="{% static 'css/login.css' %}"/>
+      <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    </head>
+    <body>
+            <header>
+                <div class="logo">
+                    <h1>My Website</h1>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+        {% block content %}
+
+        {% endblock %}
+
+        <footer>
+            <p>&copy; 2026 My Website. All Rights Reserved.</p>
+        </footer>
+    <script src="{% static 'js/login.js' %}"></script>
+    </body>
+</html>
